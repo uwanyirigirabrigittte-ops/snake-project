@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Snake Game</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #222;
+        }
+
+        canvas {
+            border: 2px solid #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const boxSize = 20; // size of snake segments and food
+        let snake = [{ x: 200, y: 200 }]; // initial snake position
+        let direction = { x: boxSize, y: 0 }; // initial movement to the right
+        let food = { x: 0, y: 0 };
+        let gameInterval = null;
+        let score = 0;
+
+        function generateFood() {
+            food.x = Math.floor(Math.random() * (canvas.width / boxSize)) * boxSize;
+            food.y = Math.floor(Math.random() * (canvas.height / boxSize)) * boxSize;
+        }
+        generateFood();
+
+        function draw() {
+            ctx.fillStyle = 'black';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Draw snake
+            ctx.fillStyle = 'lime';
+            snake.forEach(segment => {
+                ctx.fillRect(segment.x, segment.y, boxSize, boxSize);
+            });
+
+            // Draw food
+            ctx.fillStyle = 'red';
+            ctx.fillRect(food.x, food.y, boxSize, boxSize);
+        }
+
+        function move() {
+            const head = { ...snake[0] };
+            head.x += direction.x;
+            head.y += direction.y;
+
+            // Check wall collision
+            if (head.x < 0 || head.x >= canvas.width || head.y < 0 || head.y >= canvas.height) {
+                endGame();
+                return;
+            }
+
+            // Check self-collision
+            if (snake.some(segment => segment.x === head.x && segment.y === head.y)) {
+                endGame();
+                return;
+            }
+
+            snake.unshift(head);
+
+            // Check if food eaten
+            if (head.x === food.x && head.y === food.y) {
+                score++;
+                generateFood();
+            } else {
+                snake.pop();
+            }
+
+            draw();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowUp' && direction.y === 0) {
+                direction = { x: 0, y: -boxSize };
+            } else if (e.key === 'ArrowDown' && direction.y === 0) {
+                direction = { x: 0, y: boxSize };
+            } else if (e.key === 'ArrowLeft' && direction.x === 0) {
+                direction = { x: -boxSize, y: 0 };
+            } else if (e.key === 'ArrowRight' && direction.x === 0) {
+                direction = { x: boxSize, y: 0 };
+            }
+        });
+
+        function startGame() {
+            if (gameInterval) clearInterval(gameInterval);
+            gameInterval = setInterval(move, 200);
+        }
+
+        function endGame() {
+            clearInterval(gameInterval);
+            alert('Game Over! Your score: ' + score);
+        }
+
+        startGame();
+    </script>
+
+</body>
+
+</html>

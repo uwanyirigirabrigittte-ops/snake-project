@@ -27,9 +27,9 @@
         const canvas = document.getElementById('gameCanvas');
         const ctx = canvas.getContext('2d');
 
-        const boxSize = 20; // size of snake segments and food
-        let snake = [{ x: 200, y: 200 }]; // initial snake position
-        let direction = { x: boxSize, y: 0 }; // initial movement to the right
+        const boxSize = 20; 
+        let snake = [{ x: 200, y: 200 }]; 
+        let direction = { x: boxSize, y: 0 }; 
         let food = { x: 0, y: 0 };
         let gameInterval = null;
         let score = 0;
@@ -59,13 +59,13 @@
             head.x += direction.x;
             head.y += direction.y;
 
-            // Check wall collision
+        
             if (head.x < 0 || head.x >= canvas.width || head.y < 0 || head.y >= canvas.height) {
                 endGame();
                 return;
             }
 
-            // Check self-collision
+            
             if (snake.some(segment => segment.x === head.x && segment.y === head.y)) {
                 endGame();
                 return;
@@ -73,7 +73,7 @@
 
             snake.unshift(head);
 
-            // Check if food eaten
+            
             if (head.x === food.x && head.y === food.y) {
                 score++;
                 generateFood();

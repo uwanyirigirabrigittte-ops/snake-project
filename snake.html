@@ -44,13 +44,12 @@
             ctx.fillStyle = 'black';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Draw snake
             ctx.fillStyle = 'lime';
             snake.forEach(segment => {
                 ctx.fillRect(segment.x, segment.y, boxSize, boxSize);
             });
 
-            // Draw food
+          
             ctx.fillStyle = 'red';
             ctx.fillRect(food.x, food.y, boxSize, boxSize);
         }
